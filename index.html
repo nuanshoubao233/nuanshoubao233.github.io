@@ -1,0 +1,3543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>商务法律基础</title>
+<style>
+  :root {
+    --accent: #0078D4;
+    --accent-hover: #106EBE;
+    --accent-press: #005A9E;
+    --accent-light: #EBF4FE;
+    --bg: #F3F7FB;
+    --card: #FFFFFF;
+    --border: #E3EAF3;
+    --text: #1B1B1B;
+    --text-sub: #5B6472;
+    --green: #0F7B0F;
+    --green-bg: #F0F9F0;
+    --green-border: #A9D08E;
+    --red: #C42B1C;
+    --red-bg: #FDF3F2;
+    --red-border: #EEACB2;
+    --radius: 12px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+    background:
+      radial-gradient(1200px 500px at 50% -100px, rgba(0,120,212,.10), transparent 60%),
+      var(--bg);
+    min-height: 100vh;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ===== 顶部标题栏（Windows 风格） ===== */
+  .titlebar {
+    background: rgba(255,255,255,.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .titlebar-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .win-logo { display: grid; grid-template-columns: repeat(2, 11px); grid-template-rows: repeat(2, 11px); gap: 3px; }
+  .win-logo i { background: var(--accent); display: block; }
+  .app-title { font-size: 18px; font-weight: 600; letter-spacing: .5px; }
+  .timer {
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+    font-size: 14px;
+    color: var(--text-sub);
+    background: #EEF3F9;
+    padding: 6px 14px;
+    border-radius: 99px;
+    display: none;
+  }
+  .timer.on { display: inline-block; }
+
+  main { flex: 1; width: 100%; max-width: 860px; margin: 0 auto; padding: 16px 20px 32px; }
+  section[hidden] { display: none; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 10px rgba(23,43,77,.06);
+    padding: 20px;
+  }
+
+  /* ===== 开始页 ===== */
+  #screen-start { text-align: center; padding-top: 2vh; }
+  #screen-start .big-logo { display: inline-grid; grid-template-columns: repeat(2, 30px); grid-template-rows: repeat(2, 30px); gap: 7px; margin-bottom: 16px; }
+  #screen-start .big-logo i { background: var(--accent); border-radius: 4px; display: block; }
+  #screen-start h1 { font-size: 28px; font-weight: 600; margin-bottom: 6px; }
+  #screen-start .subtitle { color: var(--text-sub); font-size: 14px; margin-bottom: 16px; }
+  .stat-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .stat-chip {
+    background: #F5F8FC;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 18px;
+    min-width: 96px;
+  }
+  .stat-chip b { display: block; font-size: 20px; color: var(--accent); }
+  .stat-chip span { font-size: 12.5px; color: var(--text-sub); }
+  .flow-tip { color: var(--text-sub); font-size: 13px; line-height: 1.8; margin-bottom: 18px; }
+
+  /* ===== 按钮 ===== */
+  .btn {
+    font-family: inherit;
+    font-size: 15px;
+    border-radius: 8px;
+    padding: 11px 30px;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: background .12s, border-color .12s, transform .05s;
+    user-select: none;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-primary:active { background: var(--accent-press); }
+  .btn-primary:disabled { background: #B9D4EE; cursor: not-allowed; }
+  .btn-outline { background: #fff; color: var(--accent); border-color: var(--accent); }
+  .btn-outline:hover { background: var(--accent-light); }
+  .btn-lg { font-size: 17px; padding: 14px 46px; border-radius: 10px; }
+
+  /* ===== 刷题页 ===== */
+  .quiz-top { margin-bottom: 10px; }
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .progress-track { flex: 1; height: 6px; background: #E6EDF5; border-radius: 99px; overflow: hidden; }
+  .progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--accent), #38A9FF);
+    border-radius: 99px;
+    transition: width .3s ease;
+  }
+  .progress-num { font-size: 14px; color: var(--text-sub); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .badge-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    border: 1px solid;
+    line-height: 1.4;
+  }
+  .badge-chapter { color: #005A9E; border-color: #B8D9F5; background: #EAF4FD; }
+  .badge-single { color: #005A9E; border-color: #9BC8F0; background: var(--accent-light); }
+  .badge-multi  { color: #5C2D91; border-color: #C9B8E8; background: #F2EDFB; }
+  .badge-judge  { color: #107C10; border-color: #A9D08E; background: var(--green-bg); }
+
+  .question-card { margin-bottom: 10px; }
+  .q-text { font-size: 16px; line-height: 1.65; }
+  .q-hint { margin-top: 6px; font-size: 13px; color: var(--text-sub); }
+
+  .options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 14px;
+    background: #fff;
+    border: 1.5px solid #E0E7F0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color .12s, background .12s;
+    text-align: left;
+  }
+  .opt:hover:not(.locked) { border-color: var(--accent); background: #F7FBFF; }
+  .opt .key {
+    flex: none;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    border: 1.5px solid #C9D5E4;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; font-size: 13px;
+    color: #3B4A5E;
+    background: #fff;
+    transition: all .12s;
+  }
+  .opt .txt { font-size: 14.5px; line-height: 26px; }
+  .opt.selected { border-color: var(--accent); background: var(--accent-light); }
+  .opt.selected .key { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .opt.correct { border-color: var(--green-border); background: var(--green-bg); }
+  .opt.correct .key { background: var(--green); border-color: var(--green); color: #fff; }
+  .opt.wrong { border-color: var(--red-border); background: var(--red-bg); }
+  .opt.wrong .key { background: var(--red); border-color: var(--red); color: #fff; }
+  .opt.dim { opacity: .55; }
+  .opt.locked { cursor: default; }
+
+  .quiz-actions {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 20;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: rgba(255, 255, 255, .94);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+  }
+  .quiz-actions .btn { flex: 1; max-width: 360px; }
+  #screen-quiz { padding-bottom: 96px; }
+  .link-quit { background: none; border: none; color: var(--text-sub); cursor: pointer; font-size: 13px; text-decoration: underline; font-family: inherit; padding: 2px 4px; }
+  .link-quit:hover { color: var(--red); }
+
+  /* ===== 结果页 ===== */
+  .result-head { text-align: center; padding-top: 8px; }
+  .ring {
+    --p: 0;
+    position: relative;
+    width: 156px; height: 156px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ring::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(var(--accent) calc(var(--p) * 1%), #E6EDF5 0);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 16px), #fff calc(100% - 15px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 16px), #fff calc(100% - 15px));
+  }
+  .ring-inner { text-align: center; }
+  .ring-inner b { font-size: 38px; color: var(--accent); }
+  .ring-inner span { display: block; font-size: 13px; color: var(--text-sub); }
+  .result-head h2 { font-size: 26px; margin-bottom: 8px; }
+  .result-sub { color: var(--text-sub); font-size: 14px; margin-bottom: 22px; }
+  .result-stat-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+  .result-stat {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 20px;
+    background: #F9FBFE;
+  }
+  .result-stat b { color: var(--accent); }
+  .result-stat span { color: var(--text-sub); font-size: 13px; margin-left: 4px; }
+
+  .review-title {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 10px 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .review-title .cnt { font-size: 13px; color: var(--text-sub); font-weight: 400; }
+  .all-right {
+    text-align: center;
+    color: #054B16;
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+    border-radius: 10px;
+    padding: 18px;
+    font-size: 15px;
+  }
+  .wrong-item { margin-bottom: 14px; padding: 20px; }
+  .wrong-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .wrong-q { font-size: 15px; line-height: 1.7; margin-bottom: 12px; }
+  .wrong-opts { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+  .wrong-opt { font-size: 14px; line-height: 1.6; padding: 6px 12px; border-radius: 8px; }
+  .wrong-opt.correct { background: var(--green-bg); color: #054B16; }
+  .wrong-opt.wrong { background: var(--red-bg); color: #8A1B0F; }
+  .wrong-opt.neutral { color: var(--text-sub); }
+  .result-actions { display: flex; gap: 12px; justify-content: center; margin-top: 26px; flex-wrap: wrap; }
+
+  footer {
+    text-align: center;
+    color: #8A93A3;
+    font-size: 12.5px;
+    padding: 18px 20px 26px;
+    border-top: 1px solid var(--border);
+    background: rgba(255,255,255,.6);
+  }
+
+  /* ===== 移动端适配 ===== */
+  html { -webkit-tap-highlight-color: transparent; }
+  .btn, .opt, .link-quit { touch-action: manipulation; }
+  .opt { user-select: none; -webkit-user-select: none; }
+
+  @media (max-width: 600px) {
+    .titlebar-inner { padding: 8px 12px; }
+    .app-title { font-size: 16px; }
+    .timer { font-size: 12px; padding: 4px 10px; }
+    main { padding: 12px 10px 24px; }
+    .card { padding: 14px 12px; }
+    .q-text { font-size: 15.5px; }
+    .opt { padding: 10px; gap: 10px; }
+    .opt .key { width: 26px; height: 26px; font-size: 12.5px; }
+    .opt .txt { font-size: 14.5px; line-height: 26px; }
+    .quiz-actions { padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)); gap: 10px; }
+    #screen-quiz { padding-bottom: 76px; }
+    #screen-start h1 { font-size: 22px; }
+    .stat-chip { padding: 9px 12px; min-width: 78px; }
+    .stat-chip b { font-size: 18px; }
+    .flow-tip { line-height: 1.7; }
+    .ring { width: 112px; height: 112px; }
+    .ring-inner b { font-size: 28px; }
+    .result-head h2 { font-size: 21px; }
+    .wrong-item { padding: 14px 12px; }
+    .btn-lg { padding: 12px 34px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="titlebar">
+  <div class="titlebar-inner">
+    <span class="win-logo"><i></i><i></i><i></i><i></i></span>
+    <span class="app-title">商务法律基础</span>
+    <span class="timer" id="timer">用时 00:00</span>
+    <button class="link-quit" id="btn-quit" hidden>退出本轮</button>
+  </div>
+</header>
+
+<main>
+  <!-- 开始页 -->
+  <section id="screen-start">
+    <div class="card">
+      <span class="big-logo"><i></i><i></i><i></i><i></i></span>
+      <h1>商务法律基础</h1>
+      <p class="subtitle">经济法导论 · 企业法 · 公司法 · 破产法</p>
+      <div class="stat-row">
+        <div class="stat-chip"><b id="stat-total">-</b><span>题库总数</span></div>
+        <div class="stat-chip"><b id="stat-round">-</b><span>每轮题量</span></div>
+        <div class="stat-chip"><b id="stat-single">-</b><span>单选题</span></div>
+        <div class="stat-chip"><b id="stat-multi">-</b><span>多选题</span></div>
+        <div class="stat-chip"><b id="stat-judge">-</b><span>判断题</span></div>
+      </div>
+      <p class="flow-tip">
+        每轮随机抽题，答完一题立即显示正确答案<br>
+        全部完成后给出总结，并回顾所有错题与答案
+      </p>
+      <button class="btn btn-primary btn-lg" id="btn-start">开始刷题</button>
+    </div>
+  </section>
+
+  <!-- 刷题页 -->
+  <section id="screen-quiz" hidden>
+    <div class="quiz-top">
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <span class="progress-num" id="progress-num"></span>
+      </div>
+      <div class="badge-row">
+        <span class="badge badge-chapter" id="q-chapter"></span>
+        <span class="badge" id="q-type"></span>
+      </div>
+    </div>
+    <div class="card question-card">
+      <div class="q-text" id="q-text"></div>
+      <div class="q-hint" id="q-hint"></div>
+    </div>
+    <div class="options" id="options"></div>
+    <div class="quiz-actions">
+      <button class="btn btn-primary" id="btn-confirm">确认答案</button>
+      <button class="btn btn-primary" id="btn-next" hidden>下一题</button>
+    </div>
+  </section>
+
+  <!-- 结果页 -->
+  <section id="screen-result" hidden>
+    <div class="card">
+      <div class="result-head">
+        <div class="ring" id="ring"><div class="ring-inner"><b id="score-pct"></b><span>正确率</span></div></div>
+        <h2 id="result-title"></h2>
+        <p class="result-sub" id="result-sub"></p>
+        <div class="result-stat-row" id="result-stat-row"></div>
+      </div>
+      <div class="review-title">错题回顾 <span class="cnt" id="review-cnt"></span></div>
+      <div id="review-list"></div>
+      <div class="result-actions">
+        <button class="btn btn-primary btn-lg" id="btn-again">再刷一轮</button>
+        <button class="btn btn-outline btn-lg" id="btn-home">返回首页</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>题库共 <span id="foot-total"></span> 题 · 每轮随机 <span id="foot-round"></span> 题 · 答完即判，错题可回顾</footer>
+
+<script>
+// 题库数据（由 extract.py 自动生成）
+const QUESTIONS = [
+ {
+  "chapter": "第一章 经济法导论",
+  "type": "单选题",
+  "question": "甲公司因生产的奶制品所含食品添加剂严重超标，被市场监督管理局责令停产停业。甲公司承担的该项法律责任属于（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "刑事责任"
+   },
+   {
+    "key": "B",
+    "text": "民事责任"
+   },
+   {
+    "key": "C",
+    "text": "行政处罚"
+   },
+   {
+    "key": "D",
+    "text": "行政处分"
+   }
+  ],
+  "answer": "C"
+ },
+ {
+  "chapter": "第一章 经济法导论",
+  "type": "单选题",
+  "question": "下列法律责任形式中，属于刑事责任的是（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "罚金"
+   },
+   {
+    "key": "B",
+    "text": "没收违法所得"
+   },
+   {
+    "key": "C",
+    "text": "罚款"
+   },
+   {
+    "key": "D",
+    "text": "支付违约金"
+   }
+  ],
+  "answer": "A"
+ },
+ {
+  "chapter": "第一章 经济法导论",
+  "type": "单选题",
+  "question": "下列第（ ）项经济法主体具有法人资格。",
+  "options": [
+   {
+    "key": "A",
+    "text": "某公司下设的分公司"
+   },
+   {
+    "key": "B",
+    "text": "个体工商户"
+   },
+   {
+    "key": "C",
+    "text": "一人有限责任公司"
+   },
+   {
+    "key": "D",
+    "text": "合伙企业"
+   }
+  ],
+  "answer": "C"
+ },
+ {
+  "chapter": "第一章 经济法导论",
+  "type": "单选题",
+  "question": "下列关于法人的表述，第（ ）项是错误的。",
+  "options": [
+   {
+    "key": "A",
+    "text": "法人必须有必要的财产和经费"
+   },
+   {
+    "key": "B",
+    "text": "法人必须依法设立"
+   },
+   {
+    "key": "C",
+    "text": "法人有自己的组织机构、名称和场所"
+   },
+   {
+    "key": "D",
+    "text": "法人可以承担有限责任，也可以承担无限责任"
+   }
+  ],
+  "answer": "D"
+ },
+ {
+  "chapter": "第一章 经济法导论",
+  "type": "单选题",
+  "question": "下列法律责任的形式中，属于行政责任的是（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "赔偿损失"
+   },
+   {
+    "key": "B",
+    "text": "罚金"
+   },
+   {
+    "key": "C",
+    "text": "返还财产"
+   },
+   {
+    "key": "D",
+    "text": "罚款"
+   }
+  ],
+  "answer": "D"
+ },
+ {
+  "chapter": "第一章 经济法导论",
+  "type": "多选题",
+  "question": "法人应当具备（ ）的条件。",
+  "options": [
+   {
+    "key": "A",
+    "text": "有必要的财产和经费"
+   },
+   {
+    "key": "B",
+    "text": "是企业"
+   },
+   {
+    "key": "C",
+    "text": "依法成立"
+   },
+   {
+    "key": "D",
+    "text": "能够独立承担民事责任"
+   },
+   {
+    "key": "E",
+    "text": "有自己的名称、组织机构和场所"
+   }
+  ],
+  "answer": "ACDE"
+ },
+ {
+  "chapter": "第一章 经济法导论",
+  "type": "多选题",
+  "question": "下列法律责任形式中，属于行政处罚的有（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "没收非法财物"
+   },
+   {
+    "key": "B",
+    "text": "开除"
+   },
+   {
+    "key": "C",
+    "text": "行政拘留"
+   },
+   {
+    "key": "D",
+    "text": "撤职"
+   }
+  ],
+  "answer": "AC"
+ },
+ {
+  "chapter": "第一章 经济法导论",
+  "type": "多选题",
+  "question": "下列法律责任形式中，属于民事责任形式的有（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "没收财产"
+   },
+   {
+    "key": "B",
+    "text": "暂扣许可证"
+   },
+   {
+    "key": "C",
+    "text": "赔礼道歉"
+   },
+   {
+    "key": "D",
+    "text": "消除危险"
+   }
+  ],
+  "answer": "CD"
+ },
+ {
+  "chapter": "第一章 经济法导论",
+  "type": "多选题",
+  "question": "经济法的主要渊源包含（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "法律"
+   },
+   {
+    "key": "B",
+    "text": "宪法"
+   },
+   {
+    "key": "C",
+    "text": "部门规章"
+   },
+   {
+    "key": "D",
+    "text": "行政法规"
+   }
+  ],
+  "answer": "ABCD"
+ },
+ {
+  "chapter": "第一章 经济法导论",
+  "type": "多选题",
+  "question": "下列自然人中，属于限制民事行为能力人的有（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "范某，20周岁，有精神障碍，不能辨认自己的行为"
+   },
+   {
+    "key": "B",
+    "text": "周某，15周岁，系体操队专业运动员"
+   },
+   {
+    "key": "C",
+    "text": "杨某，13周岁，系大学少年班在校大学生"
+   },
+   {
+    "key": "D",
+    "text": "孙某，7周岁，不能辨认自己的行为"
+   }
+  ],
+  "answer": "BC"
+ },
+ {
+  "chapter": "第一章 经济法导论",
+  "type": "多选题",
+  "question": "下列人员中，属于完全民事行为能力人的有（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "刘某，16周岁，体操运动员，以自己的收入为主要生活来源"
+   },
+   {
+    "key": "B",
+    "text": "张某，20周岁，待业人员，不能完全辨认自己的行为"
+   },
+   {
+    "key": "C",
+    "text": "王某，7周岁，小学生，已参与拍摄电视剧两部，获酬3000元"
+   },
+   {
+    "key": "D",
+    "text": "李某，18周岁，大学生，学费与生活费由父母负担"
+   }
+  ],
+  "answer": "AD"
+ },
+ {
+  "chapter": "第一章 经济法导论",
+  "type": "判断题",
+  "question": "所有公民都有民事权利能力，但是否上有民事行为能力要视其年龄和智力状况而定。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "对"
+ },
+ {
+  "chapter": "第一章 经济法导论",
+  "type": "判断题",
+  "question": "公民就是自然人，自然人就是公民。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "错"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "多选题",
+  "question": "根据企业组织方式，企业可以分为（ ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "合伙企业"
+   },
+   {
+    "key": "B",
+    "text": "外资企业"
+   },
+   {
+    "key": "C",
+    "text": "个人独资企业"
+   },
+   {
+    "key": "D",
+    "text": "公司企业"
+   }
+  ],
+  "answer": "ACD"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "多选题",
+  "question": "关于负面清单制度，正确的有（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对负面清单之内的限制投资领域，境外投资者必须进行外资准入许可申请"
+   },
+   {
+    "key": "B",
+    "text": "对负面清单之内的禁止投资领域，境外投资者不得实施投资"
+   },
+   {
+    "key": "C",
+    "text": "对负面清单之内的领域，一律必须报有关部门审核"
+   },
+   {
+    "key": "D",
+    "text": "国家对于负面清单之外的外商投资给予国民待遇"
+   }
+  ],
+  "answer": "ABD"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "多选题",
+  "question": "《合伙企业法》所称合伙企业的特征包括下列（ ）选项的内容。",
+  "options": [
+   {
+    "key": "A",
+    "text": "合伙企业包括普通合伙企业和有限合伙企业"
+   },
+   {
+    "key": "B",
+    "text": "普通合伙人对合伙企业债务承担无限连带责任，有限合伙人以其认缴的出资额为限对合伙企业债务承担责任"
+   },
+   {
+    "key": "C",
+    "text": "只能由自然人依法设立"
+   },
+   {
+    "key": "D",
+    "text": "合伙协议依法由全体合伙人协商一致、以书面形式订立"
+   }
+  ],
+  "answer": "ABD"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "多选题",
+  "question": "合伙企业的财产范围包括（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "以企业名义取得的收益"
+   },
+   {
+    "key": "B",
+    "text": "企业合法受赠的财产"
+   },
+   {
+    "key": "C",
+    "text": "合伙人个人所有财产"
+   },
+   {
+    "key": "D",
+    "text": "合伙人认缴的出资"
+   }
+  ],
+  "answer": "ABD"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "多选题",
+  "question": "根据普通合伙企业法律制度的规定，合伙企业存续期间，下列行为中，必须经全体合伙人一致同意的有（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "执行合伙企业事务的合伙人向企业登记机关申请办理变更登记手续"
+   },
+   {
+    "key": "B",
+    "text": "合伙人之间转让其在合伙企业中的财产份额"
+   },
+   {
+    "key": "C",
+    "text": "合伙人向合伙人以外的人转让其在合伙企业中的财产份额"
+   },
+   {
+    "key": "D",
+    "text": "合伙人以其在合伙企业中的财产份额出质"
+   }
+  ],
+  "answer": "ACD"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "多选题",
+  "question": "合伙企业的利润和亏损分配、分担的方式为（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "合伙人协商不成的，按实缴出资比例"
+   },
+   {
+    "key": "B",
+    "text": "无法确定出资比例的，合伙人平均分配"
+   },
+   {
+    "key": "C",
+    "text": "合伙协议有约定的，从约定"
+   },
+   {
+    "key": "D",
+    "text": "合伙协议无约定的，由合伙人协商"
+   }
+  ],
+  "answer": "ABCD"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "多选题",
+  "question": "合伙企业“双重优先原则”的内容包括（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "个人债务优先于企业债务受偿"
+   },
+   {
+    "key": "B",
+    "text": "合伙人个人财产优先清偿个人债务"
+   },
+   {
+    "key": "C",
+    "text": "企业财产优先清偿企业债务"
+   },
+   {
+    "key": "D",
+    "text": "企业债务优先于个人债务受偿"
+   }
+  ],
+  "answer": "BC"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "多选题",
+  "question": "除合伙协议另有约定外，应当经全体合伙人一致同意的事项有（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "处分合伙企业不动产"
+   },
+   {
+    "key": "B",
+    "text": "聘任合伙人以外的经营管理人员"
+   },
+   {
+    "key": "C",
+    "text": "改变合伙企业名称"
+   },
+   {
+    "key": "D",
+    "text": "以企业名义为他人提供担保"
+   }
+  ],
+  "answer": "ABCD"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "多选题",
+  "question": "普通合伙人在合伙企业中的法定义务包括（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "不得自营与本企业相竞争的业务"
+   },
+   {
+    "key": "B",
+    "text": "可以不执行合伙事务"
+   },
+   {
+    "key": "C",
+    "text": "不得泄露企业商业秘密"
+   },
+   {
+    "key": "D",
+    "text": "不得擅自同本企业进行交易"
+   }
+  ],
+  "answer": "ACD"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "多选题",
+  "question": "普通合伙人当然退伙的情形有（ ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "死亡或被宣告死亡"
+   },
+   {
+    "key": "B",
+    "text": "个人丧失偿债能力"
+   },
+   {
+    "key": "C",
+    "text": "全部财产份被法院强制执行"
+   },
+   {
+    "key": "D",
+    "text": "未履行出资义务"
+   }
+  ],
+  "answer": "ABC"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "单选题",
+  "question": "以下关于普通合伙企业财产的说法，错误的是（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "合伙人以其在合伙企业中的财产份额出质的，须经其他合伙人一致同意"
+   },
+   {
+    "key": "B",
+    "text": "合伙企业存续期间，合伙人可按公允价格自由向合伙人以外的人转让其在合伙企业中的部分财产份额时，同时将转让情况通知其他合伙人"
+   },
+   {
+    "key": "C",
+    "text": "合伙人对外依法转让其财产份额，在同等条件下，其他合伙人有优先购买的权利"
+   },
+   {
+    "key": "D",
+    "text": "合伙企业存续期间，合伙人的出资和所有以合伙企业名义取得的收益均为合伙企业的财产"
+   }
+  ],
+  "answer": "B"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "单选题",
+  "question": "国家对外商投资实行（ ）管理制度。",
+  "options": [
+   {
+    "key": "A",
+    "text": "准入前国民待遇加负面清单"
+   },
+   {
+    "key": "B",
+    "text": "准入后国民待遇加负面清单"
+   },
+   {
+    "key": "C",
+    "text": "准入后国民待遇加正面清单"
+   },
+   {
+    "key": "D",
+    "text": "准入前国民待遇加正面清单"
+   }
+  ],
+  "answer": "A"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "单选题",
+  "question": "甲、乙、丙合伙经营汽车运输业务。因生意好，甲想让其弟丁参加合伙，乙同意，但丙反对。甲以多数人同意为由安排丁参与经营。后合伙经营的汽车发生交通事故，造成5万元损失。四人为该5万元损失分担问题诉至法院。本案应如何处理？（ ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "由甲、乙、丙、丁分担5万元"
+   },
+   {
+    "key": "B",
+    "text": "由甲、乙、丙分担5万元"
+   },
+   {
+    "key": "C",
+    "text": "由甲、乙、丙承担大部分，丁承担小部分"
+   },
+   {
+    "key": "D",
+    "text": "由甲、乙、丁分担5万元"
+   }
+  ],
+  "answer": "B"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "单选题",
+  "question": "甲以夫妻共有的写字楼作为出资设立个人独资企业。企业设立后，其妻乙购体育彩票中奖100万元，后提出与甲离婚。离婚诉讼期间，甲的独资企业宣告解散，尚欠银行债务120万元。该项债务的清偿责任应如何确定？（ ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "甲以全部家庭共有财产承担无限责任，包括乙中奖的100万元在内"
+   },
+   {
+    "key": "B",
+    "text": "甲以家庭共有财产承担无限责任，但乙中奖的100万元除外"
+   },
+   {
+    "key": "C",
+    "text": "甲以其在家庭共有财产中应占的份额对银行承担无限责任"
+   },
+   {
+    "key": "D",
+    "text": "甲仅以写字楼对银行承担责任"
+   }
+  ],
+  "answer": "A"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "单选题",
+  "question": "根据合伙企业法律制度的规定，关于普通合伙企业新合伙人对入伙前合伙企业债务承担的下列表述中，正确的是（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "新合伙人对入伙前合伙企业的债务承担无限连带责任"
+   },
+   {
+    "key": "B",
+    "text": "新合伙人根据入伙协议的约定对入伙前合伙企业的债务承担责任"
+   },
+   {
+    "key": "C",
+    "text": "新合伙人以实缴的出资额为限对入伙前合伙企业的债务承担责任"
+   },
+   {
+    "key": "D",
+    "text": "新合伙人对入伙前合伙企业的债务不承担责任"
+   }
+  ],
+  "answer": "A"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "单选题",
+  "question": "下列关于个人独资企业的表述中，不正确的是（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "个人独资企业的投资人对企业债务承担无限责任"
+   },
+   {
+    "key": "B",
+    "text": "个人独资企业具有法人资格"
+   },
+   {
+    "key": "C",
+    "text": "个人独资企业的投资人是一个自然人"
+   },
+   {
+    "key": "D",
+    "text": "个人独资企业能以自己的名义从事民事活动"
+   }
+  ],
+  "answer": "B"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "单选题",
+  "question": "普通合伙人退伙后，对基于退伙前原因发生的合伙企业债务承担（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "无限连带责任"
+   },
+   {
+    "key": "B",
+    "text": "有限责任"
+   },
+   {
+    "key": "C",
+    "text": "按出资份额承担责任"
+   },
+   {
+    "key": "D",
+    "text": "不再承担责任"
+   }
+  ],
+  "answer": "A"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "单选题",
+  "question": "合伙人对外转让财产份额，同等条件下享有优先购买权的是（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "债权人"
+   },
+   {
+    "key": "B",
+    "text": "登记机关"
+   },
+   {
+    "key": "C",
+    "text": "其他合伙人"
+   },
+   {
+    "key": "D",
+    "text": "任意第三人"
+   }
+  ],
+  "answer": "C"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "单选题",
+  "question": "甲、乙、丙、丁各出资10万元设立一个普通合伙企业，未约定合伙期限。合伙企业经营期间，甲与其他三人在经营理念上发生分歧，欲退出合伙企业。以下说法正确的是（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "甲可将其份额转让给乙，且不告知丙、丁"
+   },
+   {
+    "key": "B",
+    "text": "甲可经丙、丁同意后，将其份转让给乙的朋友赵某"
+   },
+   {
+    "key": "C",
+    "text": "甲可在不给合伙事务造成不利影响的前提下，提前30日通知其他合伙人要求退伙"
+   },
+   {
+    "key": "D",
+    "text": "甲可主张发生了难以继续参加合伙企业的事由，向其他人要求立即退伙"
+   }
+  ],
+  "answer": "C"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "单选题",
+  "question": "下列属于部门规章的是（ ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "《合伙企业法》"
+   },
+   {
+    "key": "B",
+    "text": "《中华人民共和国外商投资法实施条例》"
+   },
+   {
+    "key": "C",
+    "text": "《外商投资准入特别管理措施（负面清单）》"
+   },
+   {
+    "key": "D",
+    "text": "《公司法》"
+   }
+  ],
+  "answer": "C"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "单选题",
+  "question": "有限合伙人不得以以下哪种形式出资（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "实物"
+   },
+   {
+    "key": "B",
+    "text": "劳务"
+   },
+   {
+    "key": "C",
+    "text": "货币"
+   },
+   {
+    "key": "D",
+    "text": "知识产权"
+   }
+  ],
+  "answer": "B"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "单选题",
+  "question": "个人独资企业的投资人在请企业设立登记时明确以其家庭共有财产作为个人出资的，应当依法以（ ）对企业债务承担无限责任。",
+  "options": [
+   {
+    "key": "A",
+    "text": "家庭共同财产"
+   },
+   {
+    "key": "B",
+    "text": "个人财产"
+   },
+   {
+    "key": "C",
+    "text": "企业财产"
+   },
+   {
+    "key": "D",
+    "text": "夫妻共同财产"
+   }
+  ],
+  "answer": "A"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "单选题",
+  "question": "下列关于个人独资企业表述不正确的是（ ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "投资人为一个自然人"
+   },
+   {
+    "key": "B",
+    "text": "投资人承担无限责任"
+   },
+   {
+    "key": "C",
+    "text": "具有法人资格"
+   },
+   {
+    "key": "D",
+    "text": "可委托他人管理企业事务"
+   }
+  ],
+  "answer": "C"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "单选题",
+  "question": "甲、乙、丙三人分别出资1万元成立一合伙企业。后甲想将自己的份额按1万元转让。甲通知乙、丙后，乙表示愿以8000元买下，丙未置可否。丁知道后，同意以1万元买下甲的份额。丙见丁想买，随即向甲表示愿以1万元买下甲的份额。本案中（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "甲不能将其份额让出"
+   },
+   {
+    "key": "B",
+    "text": "甲应将其份额转让给乙"
+   },
+   {
+    "key": "C",
+    "text": "甲应将其份额转让给丙"
+   },
+   {
+    "key": "D",
+    "text": "甲应将其财产份额转让给丁"
+   }
+  ],
+  "answer": "C"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "单选题",
+  "question": "国有企业甲、合伙企业乙、自然人丙拟共同设立一合伙企业。根据合伙企业法规定，下列关于该合伙企业设立及相关事项的表述中，不正确的是（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "甲可以是普通合伙人"
+   },
+   {
+    "key": "B",
+    "text": "三方可约定由丙执行合伙事务"
+   },
+   {
+    "key": "C",
+    "text": "拟设立的合伙企业必须是有限合伙人"
+   },
+   {
+    "key": "D",
+    "text": "有限合伙人转为普通合伙人的，对其作为有限合伙人期间有限合伙企业发生的债务承担无限连带责任"
+   }
+  ],
+  "answer": "A"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "单选题",
+  "question": "申请设立个人独资企业，不需要具备的条件是（ ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "固定的生产经营场所"
+   },
+   {
+    "key": "B",
+    "text": "验资机构出具的验资证明"
+   },
+   {
+    "key": "C",
+    "text": "一个自然人投资人"
+   },
+   {
+    "key": "D",
+    "text": "合法的企业名称"
+   }
+  ],
+  "answer": "B"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "单选题",
+  "question": "某普通合伙企业由甲、乙两个合伙人组成，该合伙企业对丙负有30万元的债务，当丙要求甲清偿债务时，甲出示了合伙协议，强调协议约定他和乙每人承担50%的债务，因此他只能还15万元。根据我国法律规定，该合伙协议对债权人（ ）约束力。",
+  "options": [
+   {
+    "key": "A",
+    "text": "经其同意可以有"
+   },
+   {
+    "key": "B",
+    "text": "无"
+   },
+   {
+    "key": "C",
+    "text": "有相对的"
+   },
+   {
+    "key": "D",
+    "text": "有"
+   }
+  ],
+  "answer": "B"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "单选题",
+  "question": "普通合伙人以其在合伙企业中的财产份额出质，必须经（ ）一致同意。",
+  "options": [
+   {
+    "key": "A",
+    "text": "全体其他合伙人"
+   },
+   {
+    "key": "B",
+    "text": "三分之二以上合伙人"
+   },
+   {
+    "key": "C",
+    "text": "半数以上合伙人"
+   },
+   {
+    "key": "D",
+    "text": "执行事务合伙人"
+   }
+  ],
+  "answer": "A"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "单选题",
+  "question": "申请设立个人独资企业需要具备的条件有作为投资人的自然人、企业名称、个人申报的出资，还需要（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "市场监督管理机构审批文件"
+   },
+   {
+    "key": "B",
+    "text": "个人财产证明"
+   },
+   {
+    "key": "C",
+    "text": "通过验资机构验资"
+   },
+   {
+    "key": "D",
+    "text": "固定的经营场所"
+   }
+  ],
+  "answer": "D"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "单选题",
+  "question": "合伙企业债务清偿的原则是（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "由债权人任意选择"
+   },
+   {
+    "key": "B",
+    "text": "先个人后企业"
+   },
+   {
+    "key": "C",
+    "text": "合伙人平均分配"
+   },
+   {
+    "key": "D",
+    "text": "先企业后个人"
+   }
+  ],
+  "answer": "D"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "单选题",
+  "question": "根据合伙企业法律制度的规定，下列关于普通合伙企业设立的表述中，正确的是（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "合伙人只能是自然人"
+   },
+   {
+    "key": "B",
+    "text": "合伙人不得用劳务出资"
+   },
+   {
+    "key": "C",
+    "text": "合伙企业名称应当标有“普通合伙”字样"
+   },
+   {
+    "key": "D",
+    "text": "合伙协议可以采取口头形式"
+   }
+  ],
+  "answer": "C"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "单选题",
+  "question": "个人独资企业的成立日期为（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "出资到位的日期"
+   },
+   {
+    "key": "B",
+    "text": "申请人自行决定的日期"
+   },
+   {
+    "key": "C",
+    "text": "向市场监督管理机构递交申请设立个人独资企业的日期"
+   },
+   {
+    "key": "D",
+    "text": "营业执照签发的日期"
+   }
+  ],
+  "answer": "D"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "单选题",
+  "question": "根据《个人独资企业法》的规定，能够成为个人独资企业投资人的是（ ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "某派出所警察"
+   },
+   {
+    "key": "B",
+    "text": "某国有企业下岗工人"
+   },
+   {
+    "key": "C",
+    "text": "某现役军人"
+   },
+   {
+    "key": "D",
+    "text": "某国家机关公务员"
+   }
+  ],
+  "answer": "B"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "单选题",
+  "question": "不得成为合伙企业的合伙人的为（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "未成年人"
+   },
+   {
+    "key": "B",
+    "text": "公司"
+   },
+   {
+    "key": "C",
+    "text": "自然人"
+   },
+   {
+    "key": "D",
+    "text": "公务员"
+   }
+  ],
+  "answer": "D"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "单选题",
+  "question": "下列关于特殊的普通合伙企业中的某个合伙人在执业活动中非因故意或重大过失造成合伙企业债务时合伙人承担责任的表述中，正确的是（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "其他合伙人以其在合伙企业中的财产份为限承担责任"
+   },
+   {
+    "key": "B",
+    "text": "其他合伙人不承担责任"
+   },
+   {
+    "key": "C",
+    "text": "该合伙人以其在合伙企业中的财产份额为限承担责任"
+   },
+   {
+    "key": "D",
+    "text": "全体合伙人承担无限连带责任"
+   }
+  ],
+  "answer": "D"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "判断题",
+  "question": "个人独资企业不具有法人资格。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "对"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "判断题",
+  "question": "普通合伙企业名称中应当标明“普通合伙”字样，特殊的普通合伙企业名称中应标明“特殊普通合伙”字样，有限合伙企业名称中则应标明“有限合伙”字样。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "对"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "判断题",
+  "question": "外商投资企业享受的“准入前国民待遇”仅限于“准入前”，对于准入后的运营阶段的投资阶段不享有国民待遇。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "错"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "判断题",
+  "question": "某国有企业拟与张某、李某设立一家合伙企业，该拟设立的合伙企业可以是普通合伙企业。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "错"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "判断题",
+  "question": "普通合伙人不得自营或者同他人合作经营与本合伙企业相竞争的业务；除合伙协议另有约定或者经全体合伙人同意外，不得同本合伙企业进行交易。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "对"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "判断题",
+  "question": "除合伙协议另有约定外，改变合伙企业名称，处分合伙企业的不动产，转让或者处分合伙企业的知识产权和其他财产权利，以合伙企业名义为他人提供担保，聘任合伙人以外的人担任合伙企业的经营管理人员必须经全体合伙人一致同意。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "对"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "判断题",
+  "question": "合伙协议可以约定将全部利润分配给部分合伙人。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "错"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "判断题",
+  "question": "普通合伙企业的合伙人可以以劳务出资，而有限合伙企业的有限合伙人却不能以劳务出资。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "对"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "判断题",
+  "question": "个人独资企业名称中可以使有和“有限”“有限责任”字样。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "错"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "判断题",
+  "question": "有限合伙人可以执行合伙事务并对外代表合伙企业。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "错"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "判断题",
+  "question": "个人独资企业投资人对受托人职权的限制，可以对抗善意第三人。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "错"
+ },
+ {
+  "chapter": "第二章 企业法",
+  "type": "判断题",
+  "question": "新合伙人入伙时，除合伙协议另有约定外，应当经全体合伙人一致同意，并依法订立书面入伙协议。入伙的新合伙人与原合伙人享有同等权利，承担同等责任，但是入伙协议另有约定的，从其约定。新入伙人对入伙前合伙企业的债务承担有限责任。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "错"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "判断题",
+  "question": "有限责任公司股东向股东以外的人转让股权，其他股东在同等条件下享有优先购买权。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "对"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "判断题",
+  "question": "一人有限责任公司不设股东会，股东作出决定应当采用书面形式。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "对"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "判断题",
+  "question": "公司章程对公司、股东、董事、监事、高级管理人员具有约束力。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "对"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "判断题",
+  "question": "新设合并是指两个以上公司合并设立新公司，原公司法人资格均消灭。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "对"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "判断题",
+  "question": "公司是企业法人，有独立的法人财产，享有法人财产权。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "对"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "判断题",
+  "question": "股东一旦向公司出资，不得随意抽回出资。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "对"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "判断题",
+  "question": "公司的解散是指已成立的公司因法律原因而丧失营业能力，停止业务活动，开始处理未了结的业务。公司发生解散的事由，就意味着其法人资格的立即消灭。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "错"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "判断题",
+  "question": "有限责任公司规模较小的，可以不设董事会，设1名董事。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "对"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "判断题",
+  "question": "股份有限公司资本划分为等额股份，股东以认购股份为限承担责任。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "对"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "判断题",
+  "question": "分公司具有独立法人资格，能够独立承担民事责任",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "错"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "判断题",
+  "question": "审议批准公司的年度财务预算方案、决算方案是有限责任公司董事会的职权。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "错"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "判断题",
+  "question": "有限责任公司股东可以用货币出资，也可以用实物、知识产权、土地使用权等可以用货币估价并可以依法转让的非货币财产作价出资。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "对"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "判断题",
+  "question": "子公司具有法人资格，依法独立承担民事责任。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "对"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "判断题",
+  "question": "公司董事、高级管理人员可以兼任监事。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "错"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "判断题",
+  "question": "新设合并是指两个以上的公司合并，其中一个公司继续存在，其他公司均解散而并入继续存在的公司中。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "错"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "单选题",
+  "question": "有限责任公司全体股东认缴出资应自公司成立之日起（ ）内缴足",
+  "options": [
+   {
+    "key": "A",
+    "text": "8年"
+   },
+   {
+    "key": "B",
+    "text": "5年"
+   },
+   {
+    "key": "C",
+    "text": "3年"
+   },
+   {
+    "key": "D",
+    "text": "10年"
+   }
+  ],
+  "answer": "B"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "单选题",
+  "question": "以募集设立方式设立股份有限公司的，发行人认购的股份不得少于公司股份总数的（ ）；但是法律、行政法规另有规定的，从其规定。",
+  "options": [
+   {
+    "key": "A",
+    "text": "40%"
+   },
+   {
+    "key": "B",
+    "text": "25%"
+   },
+   {
+    "key": "C",
+    "text": "35%"
+   },
+   {
+    "key": "D",
+    "text": "20%"
+   }
+  ],
+  "answer": "C"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "单选题",
+  "question": "公司清算时，财产清偿顺序排在第一的是（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "职工工资"
+   },
+   {
+    "key": "B",
+    "text": "税款"
+   },
+   {
+    "key": "C",
+    "text": "清算费用"
+   },
+   {
+    "key": "D",
+    "text": "公司债务"
+   }
+  ],
+  "answer": "C"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "单选题",
+  "question": "住所地在甲地的四海公司在乙地设立了一个分公司，该分公司以自己的名义与乙地的公司签订了一份房屋租赁合同，现分公司因为拖欠租金发生纠纷，下列说法正确的是（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "合同有效，该合同产生的法律责任由四海公司承担"
+   },
+   {
+    "key": "B",
+    "text": "合同有效，该合同产生的法律责任由四海公司及其分公司承担连带责任"
+   },
+   {
+    "key": "C",
+    "text": "该分公司不具有民事主体资格，又无四海公司授权，该租赁合同无效"
+   },
+   {
+    "key": "D",
+    "text": "房租租赁合同有效，法律责任由合同当事人独立承担"
+   }
+  ],
+  "answer": "A"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "单选题",
+  "question": "某公司在解散清算过程中，清算组在编制资产负债表、清点登记公司财产后发现公司财产不足以清偿债务，在这种情况下，清算组应当如何处理？（ ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "向人民法院申请破产"
+   },
+   {
+    "key": "B",
+    "text": "按债务发生的时间先后进行清偿"
+   },
+   {
+    "key": "C",
+    "text": "向最大的债权人进行清偿"
+   },
+   {
+    "key": "D",
+    "text": "报股东会决定"
+   }
+  ],
+  "answer": "A"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "单选题",
+  "question": "孙某、张某、赵某共同出资设立一有限责任公司。孙某以房屋作价出资100万元。公司成立后李某入股该公司。后查明，孙某出资的房屋价值仅为70万元。对孙某出资不足责任承担的下列表述中，正确是是（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "应当由孙某补缴出资差额，张某与赵某承担连带责任"
+   },
+   {
+    "key": "B",
+    "text": "应当由孙某补缴出资差额，张某、赵某与李某承担连带责任"
+   },
+   {
+    "key": "C",
+    "text": "应当由孙某补缴出资差额，张某与赵某承担补充责任"
+   },
+   {
+    "key": "D",
+    "text": "应当由孙某补缴出资差额，无法补足的，减少相应的公司注册资本"
+   }
+  ],
+  "answer": "A"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "单选题",
+  "question": "有限责任公司董事每届任期不得超过（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "4年"
+   },
+   {
+    "key": "B",
+    "text": "2年"
+   },
+   {
+    "key": "C",
+    "text": "5年"
+   },
+   {
+    "key": "D",
+    "text": "3年"
+   }
+  ],
+  "answer": "D"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "单选题",
+  "question": "一人有限责任公司股东不能证明公司财产独立于个人财产的，对公司债务（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "按比例承担责任"
+   },
+   {
+    "key": "B",
+    "text": "以出资额为限承担责任"
+   },
+   {
+    "key": "C",
+    "text": "不承担责任"
+   },
+   {
+    "key": "D",
+    "text": "承担连带责任"
+   }
+  ],
+  "answer": "D"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "单选题",
+  "question": "2024年新《公司法》规定，股份有限公司发行的股票应当为（ ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "无记名股票"
+   },
+   {
+    "key": "B",
+    "text": "面额股票"
+   },
+   {
+    "key": "C",
+    "text": "无面额股票"
+   },
+   {
+    "key": "D",
+    "text": "记名股票"
+   }
+  ],
+  "answer": "D"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "单选题",
+  "question": "公司是依法设立的，以营利为目的的，由股东投资形成的（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "社会团体"
+   },
+   {
+    "key": "B",
+    "text": "企业法人"
+   },
+   {
+    "key": "C",
+    "text": "非法人组织"
+   },
+   {
+    "key": "D",
+    "text": "事业单位"
+   }
+  ],
+  "answer": "B"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "单选题",
+  "question": "有限责任公司股东对外转让股权，其他股东接到通知后（ ）未答复视为放弃优先购买权",
+  "options": [
+   {
+    "key": "A",
+    "text": "60日"
+   },
+   {
+    "key": "B",
+    "text": "15日"
+   },
+   {
+    "key": "C",
+    "text": "30日"
+   },
+   {
+    "key": "D",
+    "text": "45日"
+   }
+  ],
+  "answer": "C"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "单选题",
+  "question": "董事会由股东大会或创立大会选举产生，董事会的成员为（ ）人。",
+  "options": [
+   {
+    "key": "A",
+    "text": "3~13"
+   },
+   {
+    "key": "B",
+    "text": "5~19"
+   },
+   {
+    "key": "C",
+    "text": "3人以上"
+   },
+   {
+    "key": "D",
+    "text": "5~15"
+   }
+  ],
+  "answer": "C"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "单选题",
+  "question": "甲、乙、丙、丁四个公司作为发起人，以募集方式设立股份有限公司，但在召开创立大会时，由于客观环境发生了重大变化，公司不再设立。对于筹建中发生的800万元费用承担，下列说法正确的是（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "甲、乙、丙、丁按约定的出资比例分摊"
+   },
+   {
+    "key": "B",
+    "text": "甲、乙、丙、丁按在创立大会中所代表的表决权比例承担"
+   },
+   {
+    "key": "C",
+    "text": "甲、乙、丙、丁承担连带责任"
+   },
+   {
+    "key": "D",
+    "text": "甲、乙、丙、丁平均分摊"
+   }
+  ],
+  "answer": "C"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "单选题",
+  "question": "股份有限公司的股东大会作出修改公司章程、增加或减少注册资本的决议，以及公司合并、分立、解散或变更公司形式的决议，必须（ ）通过。",
+  "options": [
+   {
+    "key": "A",
+    "text": "出席会议的股东所持表决权的2/3以上"
+   },
+   {
+    "key": "B",
+    "text": "出席会议的股东所持表决权的半数以上"
+   },
+   {
+    "key": "C",
+    "text": "出席会议的股东所持表决权的1/3以上"
+   },
+   {
+    "key": "D",
+    "text": "出席会议的股东的2/3以上"
+   }
+  ],
+  "answer": "A"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "单选题",
+  "question": "下列可以作为股东合法出资方式的是（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "股权"
+   },
+   {
+    "key": "B",
+    "text": "设定质押的专利"
+   },
+   {
+    "key": "C",
+    "text": "劳务"
+   },
+   {
+    "key": "D",
+    "text": "信用"
+   }
+  ],
+  "answer": "A"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "单选题",
+  "question": "我国下列企业中，不适用《公司法》的是（ ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "一人有限责任公司"
+   },
+   {
+    "key": "B",
+    "text": "合伙企业"
+   },
+   {
+    "key": "C",
+    "text": "股份有限公司"
+   },
+   {
+    "key": "D",
+    "text": "有限责任公司"
+   }
+  ],
+  "answer": "B"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "单选题",
+  "question": "甲服装厂与乙服装厂经过协商决定双方各自出资100万设立一个电子商务有限责任公司，能否设立？（ ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "不能，因为新设公司的生产经营范围与两厂的范围不属于同一类别"
+   },
+   {
+    "key": "B",
+    "text": "不能，因为新设公司的生产经营范围超出了两厂的生产经营范围"
+   },
+   {
+    "key": "C",
+    "text": "可以设立，但两厂必须依照法定程序修改公司章程并变更自己的生产经营范围"
+   },
+   {
+    "key": "D",
+    "text": "可以设立，新设公司的经营范围可以不受出资人的生产经营范围的限制"
+   }
+  ],
+  "answer": "D"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "单选题",
+  "question": "依照《公司法》的规定，下列关于监事会的说法正确的是（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "监事的任期可以是2年，但是最长不超过3年"
+   },
+   {
+    "key": "B",
+    "text": "有限责任公司必须设置监事会"
+   },
+   {
+    "key": "C",
+    "text": "监事会由股东和公司职工代表组成"
+   },
+   {
+    "key": "D",
+    "text": "公司的董事经过董事会批准，可以兼任监事"
+   }
+  ],
+  "answer": "C"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "单选题",
+  "question": "甲、乙、丙三人出资成立了一家有限责任公司。现丙与丁达成协议，将其在该公司拥有的出资额全部转让给丁。对此，甲和乙均不同意。有关此事的下列解决方案中，不符合《公司法》规定的是（ ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "如果甲和乙都不愿购买，丙有权转让"
+   },
+   {
+    "key": "B",
+    "text": "由甲或乙购买丙欲转让给丁的股份"
+   },
+   {
+    "key": "C",
+    "text": "如果甲和乙都不愿购买，丙应当取消与丁的股份转让协议"
+   },
+   {
+    "key": "D",
+    "text": "由甲和乙购买丙欲转让给丁的股份"
+   }
+  ],
+  "answer": "C"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "单选题",
+  "question": "公司成立日期为（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "出资足额缴纳日"
+   },
+   {
+    "key": "B",
+    "text": "公司章程制定日"
+   },
+   {
+    "key": "C",
+    "text": "首次股东会召开日"
+   },
+   {
+    "key": "D",
+    "text": "营业执照签发日"
+   }
+  ],
+  "answer": "D"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "多选题",
+  "question": "根据法律规定，有限责任公司中可以提议召开股东会临时会议的有（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "董事长"
+   },
+   {
+    "key": "B",
+    "text": "监事会"
+   },
+   {
+    "key": "C",
+    "text": "代表1/10以上表决权的股东"
+   },
+   {
+    "key": "D",
+    "text": "总经理"
+   },
+   {
+    "key": "E",
+    "text": "1/3以上的董事"
+   }
+  ],
+  "answer": "BCE"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "多选题",
+  "question": "辉煌有限责任公司由甲、乙、丙、丁四个股东共同投资设立，丙提议召开临时股东会，提议将公司变更为股份有限公司，在表决时甲、丙股东表示同意，丙占出资比例为15%、甲占出资比例为45%，根据《公司法》规定，正确的有（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "丙股东依法不能提议召开临时股东会"
+   },
+   {
+    "key": "B",
+    "text": "丙股东依法能够提议召开临时股东会"
+   },
+   {
+    "key": "C",
+    "text": "因甲、丙股东所代表的表决权未达到2/3以上，因此变更公司形式的决议无效"
+   },
+   {
+    "key": "D",
+    "text": "因甲、丙股东所代表的表决权过半数，因此变更公司形式的决议有效"
+   }
+  ],
+  "answer": "BC"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "多选题",
+  "question": "公司解散的法定原因包括（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "章程规定营业期限届满"
+   },
+   {
+    "key": "B",
+    "text": "股东会决议解散"
+   },
+   {
+    "key": "C",
+    "text": "因合并或分立需要解散"
+   },
+   {
+    "key": "D",
+    "text": "被吊销营业执照"
+   }
+  ],
+  "answer": "ABCD"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "多选题",
+  "question": "下列事项中，必须经有限责任公司股东会决议并经代表三分之二以上表决权的股东通过的是（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "公司利润分配方案"
+   },
+   {
+    "key": "B",
+    "text": "向股东以外的人转让出资"
+   },
+   {
+    "key": "C",
+    "text": "增加公司注册资本"
+   },
+   {
+    "key": "D",
+    "text": "修改公司章程"
+   }
+  ],
+  "answer": "CD"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "多选题",
+  "question": "股份有限公司的设立方式有（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "合资设立"
+   },
+   {
+    "key": "B",
+    "text": "投资设立"
+   },
+   {
+    "key": "C",
+    "text": "发起设立"
+   },
+   {
+    "key": "D",
+    "text": "募集设立"
+   }
+  ],
+  "answer": "CD"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "多选题",
+  "question": "股份的发行分为（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "投资发行"
+   },
+   {
+    "key": "B",
+    "text": "新股发行"
+   },
+   {
+    "key": "C",
+    "text": "设立发行"
+   },
+   {
+    "key": "D",
+    "text": "募集发行"
+   }
+  ],
+  "answer": "BC"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "多选题",
+  "question": "下列各项，属于有限责任公司股东会行使的职权有（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "决定公司的经营计划和投资方案"
+   },
+   {
+    "key": "B",
+    "text": "对发行公司债券作出决议"
+   },
+   {
+    "key": "C",
+    "text": "对公司合并作出决议"
+   },
+   {
+    "key": "D",
+    "text": "制订公司的利润分配方案和弥补亏损方案"
+   }
+  ],
+  "answer": "BC"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "多选题",
+  "question": "甲乙丙三人共同出资80万设立一家有限责任公司，其中甲出资40万，乙出资25万，丙出资15万，2015年4月公司成立后，召开了第一次股东会会议。有关这次会议的下列情况中，符合公司法规定的有（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "公司决定不设立董事会，甲担任董事"
+   },
+   {
+    "key": "B",
+    "text": "会议决定了增减资本的事项"
+   },
+   {
+    "key": "C",
+    "text": "会议由甲召集和主持"
+   },
+   {
+    "key": "D",
+    "text": "会议决定不设立监事会，乙担任监事"
+   }
+  ],
+  "answer": "ABCD"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "多选题",
+  "question": "根据公司法律制度的规定，公司董事会、监事会的成员可以由公司职工代表出任。下列表述中，正确的是（",
+  "options": [
+   {
+    "key": "A",
+    "text": "国有独资公司的监事会成员中，应当有职工代表，且其比例不得低于监事会成员的1/3"
+   },
+   {
+    "key": "B",
+    "text": "股份有限公司董事会成员中可以有职工代表，监事会应当有职工代表，且其比例不得低于监事会成员的1/3"
+   },
+   {
+    "key": "C",
+    "text": "所有的监事会均应当包括职工代表，职工代表的比例不得低于监事会人数的1/3"
+   },
+   {
+    "key": "D",
+    "text": "两个以上的国有企业投资设立的有限责任公司，其董事会成员中必须包括职工代表"
+   }
+  ],
+  "answer": "ABCD"
+ },
+ {
+  "chapter": "第三章 公司法",
+  "type": "多选题",
+  "question": "下列关于有限责任公司和股份有限公司的说法正确的是（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "有限责任公司和股份有限公司以公司的全部资产对公司的债务承担责任"
+   },
+   {
+    "key": "B",
+    "text": "有限责任公司和股份有限公司的股东以其出资额为限对公司承担有限责任"
+   },
+   {
+    "key": "C",
+    "text": "有限责任公司和股份有限公司都是法人"
+   },
+   {
+    "key": "D",
+    "text": "我国依法确立的公司形式只有有限责任公司和股份有限公司"
+   }
+  ],
+  "answer": "ABCD"
+ },
+ {
+  "chapter": "第四章 破产法",
+  "type": "单选题",
+  "question": "根据规定，企业破产界限的实质条件是（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "企业经营管理不善"
+   },
+   {
+    "key": "B",
+    "text": "企业无法继续经营"
+   },
+   {
+    "key": "C",
+    "text": "企业严重亏损"
+   },
+   {
+    "key": "D",
+    "text": "企业不能清偿到期债务"
+   }
+  ],
+  "answer": "D"
+ },
+ {
+  "chapter": "第四章 破产法",
+  "type": "单选题",
+  "question": "根据企业破产法的有关规定，下列各项中，关于管理人的职责表述有误的是（ ）",
+  "options": [
+   {
+    "key": "A",
+    "text": "接管债务人的财产、印章和账䈬、文书等资料"
+   },
+   {
+    "key": "B",
+    "text": "管理和处分债务人的财产"
+   },
+   {
+    "key": "C",
+    "text": "决定继续或者停止债务人的营业"
+   },
+   {
+    "key": "D",
+    "text": "对破产企业未履行的合同决定解除或继续履行"
+   }
+  ],
+  "answer": "C"
+ },
+ {
+  "chapter": "第四章 破产法",
+  "type": "单选题",
+  "question": "人民法院受理了甲企业的破产案件，受理之前，甲企业与乙企业曾签订了一项买卖合同，甲向乙购买价值50万元的货物，但双方截至人民法院受理破产案件时仍未履行，管理人接管企业后，要求乙企业继续提供货币，甲因此需要支付的50万元属于（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "普通债务"
+   },
+   {
+    "key": "B",
+    "text": "破产费用"
+   },
+   {
+    "key": "C",
+    "text": "共益债务"
+   },
+   {
+    "key": "D",
+    "text": "管理人执行职务的费用"
+   }
+  ],
+  "answer": "C"
+ },
+ {
+  "chapter": "第四章 破产法",
+  "type": "单选题",
+  "question": "下列不属于破产费用的事项有（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "破产案件的诉讼费用"
+   },
+   {
+    "key": "B",
+    "text": "管理、变价和分配债务人财产的费用"
+   },
+   {
+    "key": "C",
+    "text": "管理人的执行职务的费用、报酬和聘用工作人员的费用"
+   },
+   {
+    "key": "D",
+    "text": "管理人或者相关人员执行职务致人损害产生的债务"
+   }
+  ],
+  "answer": "D"
+ },
+ {
+  "chapter": "第四章 破产法",
+  "type": "单选题",
+  "question": "以下关于债权人会议的表述正确的是（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "所有的债权人会议的决议，由出席会议的有表决权的债权人的过半数通过，并且其所代表的债权额，必须占无财产担保债权总额的半数以上"
+   },
+   {
+    "key": "B",
+    "text": "债权人会议由全体无担保债权人参加"
+   },
+   {
+    "key": "C",
+    "text": "债权人会议的职权包括审查有关债权的证明材料，确认债权有无财产担保及其数额"
+   },
+   {
+    "key": "D",
+    "text": "第一次债权人会议由债权人会议召集和主持"
+   }
+  ],
+  "answer": "C"
+ },
+ {
+  "chapter": "第四章 破产法",
+  "type": "单选题",
+  "question": "第一次债权人会议由（ ）召集，应当在债权申报期限届满之日起15日内召开。",
+  "options": [
+   {
+    "key": "A",
+    "text": "管理人"
+   },
+   {
+    "key": "B",
+    "text": "债权人委员会"
+   },
+   {
+    "key": "C",
+    "text": "债权人会议主席"
+   },
+   {
+    "key": "D",
+    "text": "人民法院"
+   }
+  ],
+  "answer": "D"
+ },
+ {
+  "chapter": "第四章 破产法",
+  "type": "单选题",
+  "question": "债权人委员会由债权人会议选任的债权人代表和一名债务人的（ ）或者工会代表组成",
+  "options": [
+   {
+    "key": "A",
+    "text": "职工代表"
+   },
+   {
+    "key": "B",
+    "text": "人民法院工作人员"
+   },
+   {
+    "key": "C",
+    "text": "债权人上级单位人员"
+   },
+   {
+    "key": "D",
+    "text": "债务人的高级管理人员"
+   }
+  ],
+  "answer": "A"
+ },
+ {
+  "chapter": "第四章 破产法",
+  "type": "单选题",
+  "question": "关于破产抵销权，下列说法正确的是（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "双方的债务属同一种类的给付，方可抵销"
+   },
+   {
+    "key": "B",
+    "text": "双方的债务均已届履行期，方可抵销"
+   },
+   {
+    "key": "C",
+    "text": "破产宣告后破产债权人对破产人所欠的债务也可抵销"
+   },
+   {
+    "key": "D",
+    "text": "破产受理前时，债权人对破产人同时负有债务的，不论给付种类是否相同，是否已到清偿期，债权人均有权在破产清算分配前先行抵销"
+   }
+  ],
+  "answer": "D"
+ },
+ {
+  "chapter": "第四章 破产法",
+  "type": "单选题",
+  "question": "甲公司被乙公司申请破产，人民法院受理了甲公司的破产案件。以下相应的机关和当事人实施的行为中，不符合法律规定的是（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "法院批准甲公司为维持经营向乙公司支付货款10万元"
+   },
+   {
+    "key": "B",
+    "text": "开户银行直接从甲公司账上扣划5万元抵还所欠本银行的贷款"
+   },
+   {
+    "key": "C",
+    "text": "乙公司以欠甲公司的8万元债务抵销了甲公司欠乙公司的8万元债务"
+   },
+   {
+    "key": "D",
+    "text": "清算组决定由甲公司继续履行与丙公司的合同"
+   }
+  ],
+  "answer": "B"
+ },
+ {
+  "chapter": "第四章 破产法",
+  "type": "单选题",
+  "question": "我国《企业破产法》的适用范围是（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "所有企业法人"
+   },
+   {
+    "key": "B",
+    "text": "自然人"
+   },
+   {
+    "key": "C",
+    "text": "个体工商户"
+   },
+   {
+    "key": "D",
+    "text": "合伙组织"
+   }
+  ],
+  "answer": "A"
+ },
+ {
+  "chapter": "第四章 破产法",
+  "type": "单选题",
+  "question": "破产管理人的指定主体是（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "债权人会议"
+   },
+   {
+    "key": "B",
+    "text": "人民法院"
+   },
+   {
+    "key": "C",
+    "text": "债务人"
+   },
+   {
+    "key": "D",
+    "text": "债权人委员会"
+   }
+  ],
+  "answer": "B"
+ },
+ {
+  "chapter": "第四章 破产法",
+  "type": "单选题",
+  "question": "破产费用与共益债务清偿顺序为（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "优先清偿共益债务"
+   },
+   {
+    "key": "B",
+    "text": "优先清偿破产费用"
+   },
+   {
+    "key": "C",
+    "text": "按比例同时清偿"
+   },
+   {
+    "key": "D",
+    "text": "由债权人会议决定"
+   }
+  ],
+  "answer": "B"
+ },
+ {
+  "chapter": "第四章 破产法",
+  "type": "单选题",
+  "question": "重整计划的执行主体是（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "管理人"
+   },
+   {
+    "key": "B",
+    "text": "债务人"
+   },
+   {
+    "key": "C",
+    "text": "债权人会议"
+   },
+   {
+    "key": "D",
+    "text": "人民法院"
+   }
+  ],
+  "answer": "B"
+ },
+ {
+  "chapter": "第四章 破产法",
+  "type": "单选题",
+  "question": "破产财产分配中第一顺位清偿的是（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "职工债权"
+   },
+   {
+    "key": "B",
+    "text": "税款债权"
+   },
+   {
+    "key": "C",
+    "text": "破产费用和共益债务"
+   },
+   {
+    "key": "D",
+    "text": "普通债权"
+   }
+  ],
+  "answer": "C"
+ },
+ {
+  "chapter": "第四章 破产法",
+  "type": "单选题",
+  "question": "破产抵销权的行使时间为（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "破产申请受理前"
+   },
+   {
+    "key": "B",
+    "text": "破产宣告后"
+   },
+   {
+    "key": "C",
+    "text": "破产清算分配前"
+   },
+   {
+    "key": "D",
+    "text": "破产程序终结后"
+   }
+  ],
+  "answer": "C"
+ },
+ {
+  "chapter": "第四章 破产法",
+  "type": "多选题",
+  "question": "根据我国破产法，属于债务人的财产有（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "破产申请受理时属于债务人的全部财产"
+   },
+   {
+    "key": "B",
+    "text": "担保物的价款超过担保债务数额部分的担保财产"
+   },
+   {
+    "key": "C",
+    "text": "债务人在破产申请受理后至破产程序终结前所取得的财产"
+   },
+   {
+    "key": "D",
+    "text": "债务人对按份享有所有权的共有财产的相关份额"
+   }
+  ],
+  "answer": "ABCD"
+ },
+ {
+  "chapter": "第四章 破产法",
+  "type": "多选题",
+  "question": "根据我国破产法及相关规定，下列选项属于共益债务的有（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "人民法院受理破产申请后因管理人或债务人请求对方当事人履行双方未履行完毕的合同所产生的债务"
+   },
+   {
+    "key": "B",
+    "text": "人民法院受理破产申请后债务人财产受无因管理所产生的债务"
+   },
+   {
+    "key": "C",
+    "text": "人民法院受理破产申请后因债务人不当得利所产生的债务"
+   },
+   {
+    "key": "D",
+    "text": "人民法院受理破产申请后管理人或者相关人员执行职务致人损害所产生的债务"
+   }
+  ],
+  "answer": "ABCD"
+ },
+ {
+  "chapter": "第四章 破产法",
+  "type": "多选题",
+  "question": "债权人会议中无表决权的成员有（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "无财产担保的普通债权人"
+   },
+   {
+    "key": "B",
+    "text": "未放弃优先受偿权利的有财产担保的债权人"
+   },
+   {
+    "key": "C",
+    "text": "尚未代替债务人向他人清偿债务的保证人或者其他连带债务人"
+   },
+   {
+    "key": "D",
+    "text": "放弃了优先受偿权利的有财产担保的债权人"
+   }
+  ],
+  "answer": "BC"
+ },
+ {
+  "chapter": "第四章 破产法",
+  "type": "多选题",
+  "question": "根据我国破产法规定，下列情形应当召开债权人会议的有（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "法院认为必要时"
+   },
+   {
+    "key": "B",
+    "text": "管理人向债权人会议主席提议时"
+   },
+   {
+    "key": "C",
+    "text": "债权人委员会向债权人会议主席提议时"
+   },
+   {
+    "key": "D",
+    "text": "占债权总额1/4以上的债权人向债权人会议主席提议时"
+   }
+  ],
+  "answer": "ABCD"
+ },
+ {
+  "chapter": "第四章 破产法",
+  "type": "多选题",
+  "question": "根据企业破产法律制度的规定，下列各项中，可以向人民法院申请重整的是（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "债务人"
+   },
+   {
+    "key": "B",
+    "text": "债权人"
+   },
+   {
+    "key": "C",
+    "text": "占无财产担保债权总额2/3以上的债权人"
+   },
+   {
+    "key": "D",
+    "text": "出资额占债务人注册资本10%以上的出资人"
+   }
+  ],
+  "answer": "ABD"
+ },
+ {
+  "chapter": "第四章 破产法",
+  "type": "多选题",
+  "question": "管理人可请求法院撤销的债务人行为有（ ）。",
+  "options": [
+   {
+    "key": "A",
+    "text": "受理破产前1年内无偿转让财产"
+   },
+   {
+    "key": "B",
+    "text": "受理破产前1年内以明显不合理价格交易"
+   },
+   {
+    "key": "C",
+    "text": "受理破产前6个月内个别清偿（财产受益除外）"
+   },
+   {
+    "key": "D",
+    "text": "为逃避债务隐匿转移财产"
+   }
+  ],
+  "answer": "ABC"
+ },
+ {
+  "chapter": "第四章 破产法",
+  "type": "判断题",
+  "question": "和解是指债务人符合破产或可能破产的情形，但仍有挽救希望，债权人或债务人可向人民法院申请对债务人进行整顿，以期在一定期限内恢复清偿能力的法律程序",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "错"
+ },
+ {
+  "chapter": "第四章 破产法",
+  "type": "判断题",
+  "question": "谁管理、经营债务人便由谁提交重整计划草案。债务人或管理人应当自人民法院裁定债务人重整之日起三个月内，同时向人民法院和债权人会议提交重整计划草案。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "错"
+ },
+ {
+  "chapter": "第四章 破产法",
+  "type": "判断题",
+  "question": "和解申请只能由债务人提出。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "对"
+ },
+ {
+  "chapter": "第四章 破产法",
+  "type": "判断题",
+  "question": "人民法院受理破产申请后，债务人财产的保全措施应解除，执行程序中止。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "对"
+ },
+ {
+  "chapter": "第四章 破产法",
+  "type": "判断题",
+  "question": "和解协议经债权人会议表决通过后即 发生法律效力。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "错"
+ },
+ {
+  "chapter": "第四章 破产法",
+  "type": "判断题",
+  "question": "破产企业董事、监事、高管工资按企业职工平均工资计算。",
+  "options": [
+   {
+    "key": "A",
+    "text": "对"
+   },
+   {
+    "key": "B",
+    "text": "错"
+   }
+  ],
+  "answer": "对"
+ }
+];
+</script>
+<script>
+/* ============================================================
+   【配置区】修改下面这个数字即可改变每轮刷题数量
+   ============================================================ */
+const QUESTIONS_PER_ROUND = 30;
+
+/* ============================================================ */
+const TYPE_BADGE = { "单选题": "badge-single", "多选题": "badge-multi", "判断题": "badge-judge" };
+const $ = (id) => document.getElementById(id);
+
+const state = {
+  round: [],
+  idx: 0,
+  selected: new Set(),
+  answered: false,
+  results: [],
+  startTime: 0,
+  timerId: null,
+  seconds: 0,
+};
+
+/* ---------- 工具 ---------- */
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function fmtTime(s) {
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+  const mm = String(m).padStart(2, "0"), sss = String(ss).padStart(2, "0");
+  return h > 0 ? `${h}:${mm}:${sss}` : `${mm}:${sss}`;
+}
+function show(screen) {
+  ["screen-start", "screen-quiz", "screen-result"].forEach(s => $(s).hidden = (s !== screen));
+  window.scrollTo(0, 0);
+}
+
+/* ---------- 开始页 ---------- */
+function initStart() {
+  const byType = { "单选题": 0, "多选题": 0, "判断题": 0 };
+  QUESTIONS.forEach(q => byType[q.type]++);
+  $("stat-total").textContent = QUESTIONS.length;
+  $("stat-round").textContent = QUESTIONS_PER_ROUND;
+  $("stat-single").textContent = byType["单选题"];
+  $("stat-multi").textContent = byType["多选题"];
+  $("stat-judge").textContent = byType["判断题"];
+  $("foot-total").textContent = QUESTIONS.length;
+  $("foot-round").textContent = QUESTIONS_PER_ROUND;
+}
+
+/* ---------- 开始一轮 ---------- */
+function startRound() {
+  const n = Math.max(1, Math.min(QUESTIONS_PER_ROUND, QUESTIONS.length));
+  state.round = shuffle(QUESTIONS).slice(0, n);
+  state.idx = 0;
+  state.results = [];
+  state.seconds = 0;
+  $("timer").classList.add("on");
+  $("timer").textContent = "用时 00:00";
+  $("btn-quit").hidden = false;
+  clearInterval(state.timerId);
+  state.startTime = Date.now();
+  state.timerId = setInterval(() => {
+    state.seconds = Math.floor((Date.now() - state.startTime) / 1000);
+    $("timer").textContent = "用时 " + fmtTime(state.seconds);
+  }, 500);
+  show("screen-quiz");
+  renderQuestion();
+}
+
+/* ---------- 渲染题目 ---------- */
+function renderQuestion() {
+  const q = state.round[state.idx];
+  state.selected = new Set();
+  state.answered = false;
+
+  $("progress-fill").style.width = (state.idx / state.round.length * 100) + "%";
+  $("progress-num").textContent = `第 ${state.idx + 1} / ${state.round.length} 题`;
+  $("q-chapter").textContent = q.chapter;
+  const typeEl = $("q-type");
+  typeEl.textContent = q.type;
+  typeEl.className = "badge " + TYPE_BADGE[q.type];
+  $("q-text").textContent = q.question;
+  $("q-hint").textContent = q.type === "多选题" ? "多选题：请选择所有正确选项" : "";
+
+  const box = $("options");
+  box.innerHTML = "";
+  q.options.forEach(o => {
+    const div = document.createElement("div");
+    div.className = "opt";
+    div.dataset.key = o.key;
+    div.innerHTML = `<span class="key">${o.key}</span><span class="txt">${escapeHtml(o.text)}</span>`;
+    div.addEventListener("click", () => selectOption(o.key));
+    box.appendChild(div);
+  });
+
+  $("btn-confirm").hidden = false;
+  $("btn-confirm").disabled = false;
+  $("btn-next").hidden = true;
+  window.scrollTo(0, 0);
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function optEls() {
+  return [...document.querySelectorAll("#options .opt")];
+}
+
+function selectOption(key) {
+  if (state.answered) return;
+  const q = state.round[state.idx];
+  if (q.type === "多选题") {
+    state.selected.has(key) ? state.selected.delete(key) : state.selected.add(key);
+  } else {
+    state.selected.clear();
+    state.selected.add(key);
+  }
+  optEls().forEach(el => {
+    el.classList.toggle("selected", state.selected.has(el.dataset.key));
+  });
+}
+
+/* ---------- 作答判定 ---------- */
+function userAnswerText() {
+  const q = state.round[state.idx];
+  const keys = [...state.selected].sort();
+  if (q.type === "判断题") return keys.map(k => k === "A" ? "对" : "错").join("");
+  return keys.join("");
+}
+function isCorrect() {
+  const q = state.round[state.idx];
+  return userAnswerText() === q.answer;
+}
+function confirmAnswer() {
+  if (state.answered || state.selected.size === 0) return;
+  const q = state.round[state.idx];
+  state.answered = true;
+  const correct = isCorrect();
+  const correctKeys = new Set(q.answer.split(""));
+
+  optEls().forEach(el => {
+    el.classList.add("locked");
+    const k = el.dataset.key;
+    const isRight = q.type === "判断题" ? (q.answer === (k === "A" ? "对" : "错")) : correctKeys.has(k);
+    if (isRight) el.classList.add("correct");
+    else if (state.selected.has(k)) el.classList.add("wrong");
+    else el.classList.add("dim");
+  });
+
+  state.results.push({ q, user: userAnswerText(), correct });
+  $("btn-confirm").hidden = true;
+  $("btn-next").hidden = false;
+}
+
+function nextQuestion() {
+  if (!state.answered) return;
+  state.idx++;
+  if (state.idx >= state.round.length) finishRound();
+  else renderQuestion();
+}
+
+/* ---------- 结果页 ---------- */
+function finishRound() {
+  clearInterval(state.timerId);
+  $("timer").classList.remove("on");
+  $("btn-quit").hidden = true;
+
+  const total = state.results.length;
+  const right = state.results.filter(r => r.correct).length;
+  const pct = Math.round(right / total * 100);
+  const wrongs = state.results.filter(r => !r.correct);
+
+  $("ring").style.setProperty("--p", pct);
+  $("score-pct").textContent = pct + "%";
+  $("result-title").textContent = `本轮得分：${right} / ${total}`;
+  $("result-sub").textContent = `答对 ${right} 题，答错 ${wrongs.length} 题 · 用时 ${fmtTime(state.seconds)}`;
+
+  const byType = {};
+  state.results.forEach(r => {
+    byType[r.q.type] = byType[r.q.type] || { right: 0, total: 0 };
+    byType[r.q.type].total++;
+    if (r.correct) byType[r.q.type].right++;
+  });
+  $("result-stat-row").innerHTML = Object.keys(byType).map(t =>
+    `<div class="result-stat"><b>${byType[t].right}/${byType[t].total}</b><span>${t}</span></div>`
+  ).join("");
+
+  const list = $("review-list");
+  $("review-cnt").textContent = wrongs.length ? `共 ${wrongs.length} 题` : "";
+  if (!wrongs.length) {
+    list.innerHTML = `<div class="all-right">🎉 全部答对，太棒了！本轮没有错题。</div>`;
+  } else {
+    list.innerHTML = wrongs.map((r, i) => wrongItemHtml(r, i)).join("");
+  }
+  show("screen-result");
+}
+
+function wrongItemHtml(r, i) {
+  const q = r.q;
+  const correctKeys = new Set(q.answer.split(""));
+  const userKeys = new Set(r.user.split(""));
+  const opts = q.options.map(o => {
+    const isRight = q.type === "判断题" ? (q.answer === (o.key === "A" ? "对" : "错")) : correctKeys.has(o.key);
+    const isUserWrong = q.type === "判断题" ? (r.user === (o.key === "A" ? "对" : "错") && r.user !== q.answer) : (userKeys.has(o.key) && !isRight);
+    const cls = isRight ? "correct" : (isUserWrong ? "wrong" : "neutral");
+    return `<div class="wrong-opt ${cls}">${o.key}. ${escapeHtml(o.text)}${isRight ? " ✔" : ""}${isUserWrong ? " ✘" : ""}</div>`;
+  }).join("");
+  return `
+    <div class="card wrong-item">
+      <div class="wrong-head">
+        <span class="badge badge-chapter">${escapeHtml(q.chapter)}</span>
+        <span class="badge ${TYPE_BADGE[q.type]}">${q.type}</span>
+        <span class="badge" style="color:#8A1B0F;border-color:#EEACB2;background:#FDF3F2;">第 ${i + 1} 错</span>
+      </div>
+      <div class="wrong-q">${escapeHtml(q.question)}</div>
+      <div class="wrong-opts">${opts}</div>
+    </div>`;
+}
+
+/* ---------- 事件绑定 ---------- */
+$("btn-start").addEventListener("click", startRound);
+$("btn-confirm").addEventListener("click", confirmAnswer);
+$("btn-next").addEventListener("click", nextQuestion);
+$("btn-again").addEventListener("click", startRound);
+$("btn-home").addEventListener("click", () => { clearInterval(state.timerId); $("timer").classList.remove("on"); $("btn-quit").hidden = true; show("screen-start"); });
+$("btn-quit").addEventListener("click", () => {
+  if (confirm("确定退出本轮吗？当前进度将不会保存。")) {
+    clearInterval(state.timerId);
+    $("timer").classList.remove("on");
+    $("btn-quit").hidden = true;
+    show("screen-start");
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if ($("screen-quiz").hidden) return;
+  if (!state.answered) {
+    const k = e.key.toUpperCase();
+    if (/^[A-E]$/.test(k) && state.round[state.idx].options.some(o => o.key === k)) {
+      e.preventDefault();
+      selectOption(k);
+    } else if (e.key === "Enter" && state.selected.size > 0) {
+      e.preventDefault();
+      confirmAnswer();
+    }
+  } else if (e.key === "Enter" || e.key === "ArrowRight") {
+    e.preventDefault();
+    nextQuestion();
+  }
+});
+
+initStart();
+</script>
+</body>
+</html>
